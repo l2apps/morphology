@@ -13,6 +13,9 @@
    Dạng hình vị có nhiều cách viết được chấp nhận thì ngăn cách bằng |  (vd 'desire|desir')
    ========================================================================= */
 
+/* Danh sách đề dùng chung (các file đề chỉ cần window.EXAM_SETS.push({...})) */
+window.EXAM_SETS = window.EXAM_SETS || [];
+
 const Pref = (m, c = '') => ({ t: 'Pref', m, c });
 const Root = (m, c = 'Root') => ({ t: 'Root', m, c });
 const Suff = (m, c = '') => ({ t: 'Suff', m, c });
@@ -335,7 +338,6 @@ class TreeBuilder {
       st.roots.splice(st.roots.indexOf(n.id), 1, n.kids[0], n.kids[1]);
       st.sel = null;
     } else if (act === 'reset') {
-      if (st.confirmed && !confirm('Xóa toàn bộ cây đã dựng và tách lại từ đầu?')) return;
       const keep = st.cut;
       this.st = newTreeState();
       this.st.cut = keep;
