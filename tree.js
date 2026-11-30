@@ -285,7 +285,7 @@ class TreeBuilder {
     const list = bad.map(c => `<li>❌ ${escapeHtml(c.label)}${c.detail ? ' — ' + escapeHtml(c.detail) : ''}</li>`).join('');
     return `<div class="tree-result">
       <div class="feedback-box ${g.score === 1 ? 'correct' : 'wrong'}">${head}${list ? `<ul class="tb-bad">${list}</ul>` : ''}</div>
-      <div class="tb-sub">Cây đáp án tham khảo</div>
+      <div class="tb-sub">Đáp án tham khảo</div>
       <div class="tb-svg-wrap"><div class="tb-svg">${treeSvg([g.answer])}</div></div></div>`;
   }
 
