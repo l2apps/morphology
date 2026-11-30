@@ -42,8 +42,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 .mode-btn.active{background:#fff;color:var(--primary-dark);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 
 /* Layout */
-.main-container{max-width:1120px;margin:24px auto 0;padding:0 20px;display:grid;grid-template-columns:1fr 270px;gap:24px;align-items:start}
-@media (max-width:900px){.main-container{grid-template-columns:1fr}}
+.main-container{max-width:1120px;margin:24px auto 0;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+@media (max-width:900px){.main-container{grid-template-columns:minmax(0,1fr)}}
 
 /* Filter bar */
 .filter-bar{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;box-shadow:var(--shadow-sm)}
@@ -247,4 +247,28 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
   .modal-card{padding:16px}
   .toast-msg{left:12px;right:12px;bottom:84px;text-align:center}
   .result-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== Thanh tab: MỘT màu xanh đậm duy nhất (chữ xanh đậm, tab đang chọn tô xanh đậm) ===== */
+.mode-switch{background:var(--primary-soft);border:1px solid var(--primary-dark)}
+.mode-btn,.filter-tab{background:transparent;color:var(--primary-dark);border:1px solid transparent;box-shadow:none}
+.mode-btn:hover,.filter-tab:hover{background:var(--primary-light);color:var(--primary-dark)}
+.mode-btn.active,.filter-tab.active,.mode-btn.active:hover,.filter-tab.active:hover{background:var(--primary-dark);color:#fff;border-color:var(--primary-dark);box-shadow:none}
+.tb-steps span{background:transparent;color:var(--primary-dark);border:1px solid var(--primary-dark)}
+.tb-steps span.active{background:var(--primary-dark);color:#fff}
+
+/* ===== Nút Xáo trộn nổi bật ===== */
+.btn-shuffle{background:var(--primary-dark);color:#fff;border-color:var(--primary-dark);box-shadow:0 3px 10px rgba(4,120,87,.3)}
+.btn-shuffle:hover{background:#065f46;border-color:#065f46}
+
+/* ===== Chống tràn ngang / cảm ứng trên điện thoại ===== */
+html{-webkit-text-size-adjust:100%}
+.main-container>section{min-width:0}
+button,select,.mcq-option{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tb-svg-wrap{-webkit-overflow-scrolling:touch;max-width:100%}
+.q-card,.filter-bar,.result-banner{max-width:100%}
+@media (max-width:600px){
+  .btn-shuffle{flex:1}
+  .tb-steps span{flex:1;text-align:center;padding:6px 4px}
+  .q-header{flex-wrap:wrap}
 }
