@@ -196,7 +196,7 @@ class TreeBuilder {
   render() {
     const st = this.st, stage = this.stage(), dis = isSubmitted ? 'disabled' : '';
     const step = (name, txt) => `<span class="${stage === name ? 'active' : ''}">${txt}</span>`;
-    let h = `<div class="tb-steps">${step('cut', '① Tách')}${step('merge', '② Ghép')}${step('label', '③ Gán nhãn')}</div>`;
+    let h = `<div class="tb-steps">${step('cut', '1. Tách')}${step('merge', '2. Ghép')}${step('label', '3. Gán nhãn')}</div>`;
     if (stage === 'cut') {
       h += this.cutHtml(dis);
     } else {
