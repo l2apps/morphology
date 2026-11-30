@@ -144,27 +144,11 @@ disagreements = [disagreements/N [disagreement/N [disagree/V P:dis- R:agree/V] S
     return tree;
   }
 
-  /* ---------- Nhóm (Part) theo số thứ tự ---------- */
-  const GROUPS = [
-    [1, 15, 'NHÓM 1: Từ có 3 hình vị (free base)'],
-    [16, 30, 'NHÓM 2: Chuỗi tiền tố / hậu tố phức tạp (4–5 hình vị)'],
-    [31, 40, 'NHÓM 3: Từ có bound base (Root)'],
-    [41, 50, 'NHÓM 4: Hậu tố biến tố (Infl) ngoài cùng'],
-    [51, 65, 'NHÓM 5: Từ có 3 hình vị (tiếp)'],
-    [66, 80, 'NHÓM 6: Chuỗi tiền tố / hậu tố phức tạp (tiếp)'],
-    [81, 90, 'NHÓM 7: Từ có bound base (tiếp)'],
-    [91, 100, 'NHÓM 8: Infl & từ ghép (tiếp)']
-  ];
-  const parts = {};
-  GROUPS.forEach(([a, b, title], idx) => {
-    parts[idx + 1] = { title, desc: `Câu ${a} – ${b}. Bấm khe để tách → bấm 2 mảnh kề nhau để ghép → gán nhãn.` };
-  });
-
   const lines = RAW.split('\n').map(l => l.trim()).filter(Boolean);
   const questions = lines.map((line, k) => {
     const [word, rest] = line.split(/\s=\s(.+)/);
     const id = k + 1;
-    const part = GROUPS.findIndex(([a, b]) => id >= a && id <= b) + 1;
+    const part = 1;
     const answers = rest.split(/\s;;\s/).map(parseTree);
     return {
       id, part, type: 'tree', word, answers, accepted: [], displayAnswer: '',
@@ -175,7 +159,6 @@ disagreements = [disagreements/N [disagreement/N [disagree/V P:dis- R:agree/V] S
   window.EXAM_SETS.push({
     id: 'tree-practice-100',
     title: 'Ôn Part 3: Vẽ cây hình vị (100 từ)',
-    parts,
     questions
   });
 })();
