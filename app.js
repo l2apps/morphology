@@ -3,7 +3,6 @@
    Dữ liệu đề nằm ở các file đề (final-exam.js, trees-100.js...) → window.EXAM_SETS
    ========================================================================= */
 
-const STORAGE_KEY_CUSTOM_EXAMS = 'morphology_custom_exams_v1';
 const BUILTIN_EXAMS = window.EXAM_SETS || [];
 
 let allExamSets = [...BUILTIN_EXAMS];
@@ -20,27 +19,6 @@ let timerSeconds = 0;
 let timerInterval = null;
 
 const $ = (id) => document.getElementById(id);
-
-/* ---------- LƯU TRỮ ---------- */
-function loadCustomExams() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY_CUSTOM_EXAMS);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) allExamSets = [...BUILTIN_EXAMS, ...parsed];
-    }
-  } catch (e) {
-    console.warn('Không thể tải bộ đề đã lưu:', e);
-  }
-}
-
-function saveCustomExams(list) {
-  try {
-    localStorage.setItem(STORAGE_KEY_CUSTOM_EXAMS, JSON.stringify(list));
-  } catch (e) {
-    showToast('Không thể lưu vào trình duyệt (bộ nhớ đầy hoặc bị chặn).');
-  }
-}
 
 function renderExamSelector() {
   const select = $('examSelector');
@@ -454,74 +432,6 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
-/* ---------- NHẬP ĐỀ MỚI TỪ VĂN BẢN ---------- */
-function parseRawExamText(title, rawText) {
-  const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const questions = [];
-  let currentPart = 1;
-  let currentQ = null;
-
-  for (const line of lines) {
-    const partMatch = line.match(/^PART\s*(\d+)/i);
-    if (partMatch) { currentPart = Number(partMatch[1]); continue; }
-
-    const qMatch = line.match(/^Câu\s*(\d+)\s*:\s*(.+)$/i);
-    if (qMatch) {
-      if (currentQ) questions.push(currentQ);
-      let qBody = qMatch[2];
-      let inlineAns = null;
-      if (qBody.includes('→')) {
-        const arr = qBody.split('→');
-        qBody = arr[0].trim();
-        const m = arr[1].match(/Đáp án[^:]*:\s*(.+)$/i);
-        if (m) inlineAns = m[1].trim();
-      }
-      currentQ = { id: Number(qMatch[1]), part: currentPart, type: 'text',
-                   prompt: escapeHtml(qBody), options: [], accepted: [], displayAnswer: '' };
-      if (inlineAns) finalizeParsedAnswer(currentQ, inlineAns);
-      continue;
-    }
-    if (!currentQ) continue;
-
-    const ansMatch = line.match(/^(?:→\s*)?Đáp án[^:]*:\s*(.+)$/i);
-    if (ansMatch) { finalizeParsedAnswer(currentQ, ansMatch[1].trim()); continue; }
-
-    if (/^[A-D]\.\s+/i.test(line)) {
-      currentQ.type = 'mcq';
-      currentQ.options.push(...line.split(/(?=[A-D]\.\s+)/g).map(s => s.trim()).filter(Boolean));
-    }
-  }
-  if (currentQ) questions.push(currentQ);
-
-  return {
-    id: 'custom-' + Date.now(),
-    title: title || `Bộ đề tự thêm (${questions.length} câu)`,
-    parts: {
-      1: { title: 'PART 1: MULTIPLE CHOICE', desc: 'Chọn đáp án đúng nhất.' },
-      2: { title: 'PART 2: MORPHEME IDENTIFICATION', desc: 'Phân tích hình vị tự do (F) và ràng buộc (B).' },
-      3: { title: 'PART 3: WORD CLASSIFICATION', desc: 'Phân loại từ / cấu trúc ngữ pháp.' },
-      4: { title: 'PART 4: BOUND BASES MEANING', desc: 'Nhập nghĩa của gốc từ ràng buộc.' }
-    },
-    questions
-  };
-}
-
-function finalizeParsedAnswer(q, rawAns) {
-  q.displayAnswer = escapeHtml(rawAns);
-  if (q.type === 'mcq') {
-    q.accepted = [rawAns.charAt(0).toUpperCase()];
-    return;
-  }
-  const variants = rawAns.split('/').map(s => s.trim().toUpperCase()).filter(Boolean);
-  q.accepted = [...new Set([...variants, rawAns.toUpperCase()])];
-  if (/^[FB-]+$/i.test(rawAns)) {
-    q.quickChips = ['F', 'B', '-'];
-  } else if (['S', 'C-FB', 'C-BB', 'CPW', 'GS'].includes(rawAns.toUpperCase())) {
-    q.quickChips = ['S', 'C-FB', 'C-BB', 'CpW', 'GS'];
-    q.isSingleChoiceChip = true;
-  }
-}
-
 /* ---------- GẮN SỰ KIỆN GIAO DIỆN CHUNG ---------- */
 $('examSelector').addEventListener('change', (e) => initExam(Number(e.target.value)));
 
@@ -584,37 +494,21 @@ $('openNavBtn').addEventListener('click', () => {
 $('closeNavBtn').addEventListener('click', closeNavSheet);
 $('sheetBackdrop').addEventListener('click', closeNavSheet);
 
-/* Modal thêm đề */
-const importModal = $('importModal');
-const closeModal = () => importModal.classList.remove('open');
-$('openImportModalBtn').addEventListener('click', () => importModal.classList.add('open'));
-$('closeImportModalBtn').addEventListener('click', closeModal);
-$('cancelImportBtn').addEventListener('click', closeModal);
-importModal.addEventListener('click', (e) => { if (e.target === importModal) closeModal(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeNavSheet(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNavSheet(); });
 
-$('saveNewExamBtn').addEventListener('click', () => {
-  const title = $('newExamTitle').value.trim();
-  const rawText = $('newExamRawText').value.trim();
-  if (!rawText) { showToast('Vui lòng dán nội dung câu hỏi vào ô trống!'); return; }
-
-  const exam = parseRawExamText(title, rawText);
-  if (exam.questions.length === 0) {
-    showToast('Không nhận diện được câu hỏi nào. Hãy kiểm tra định dạng "Câu 1: ...".');
-    return;
-  }
-  allExamSets.push(exam);
-  saveCustomExams(allExamSets.slice(BUILTIN_EXAMS.length));
-  renderExamSelector();
-  initExam(allExamSets.length - 1);
-  closeModal();
-  $('newExamTitle').value = '';
-  $('newExamRawText').value = '';
-  showToast(`Đã thêm "${exam.title}" (${exam.questions.length} câu)!`);
-});
+/* Báo lỗi hiển thị nếu có file đề không nạp được (thường do chép thiếu / sai phiên bản file) */
+function showLoadWarnings() {
+  const errs = window.__loadErrors || [];
+  const box = $('loadWarning');
+  if (!errs.length || !box) return;
+  box.hidden = false;
+  box.innerHTML = '⚠ <strong>Có file không nạp được nên có thể thiếu đề:</strong><br>' +
+    errs.map(escapeHtml).join('<br>') +
+    '<br>Hãy chép đè bản mới nhất của <strong>toàn bộ</strong> các file trong thư mục rồi bấm Ctrl+F5.';
+}
 
 window.addEventListener('DOMContentLoaded', () => {
-  loadCustomExams();
+  showLoadWarnings();
   renderExamSelector();
   initExam(0);
 });
