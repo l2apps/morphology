@@ -1,6 +1,6 @@
 /* =========================================================================
    LOGIC ỨNG DỤNG - English Morphology Practice
-   Dữ liệu đề nằm ở exams.js (window.EXAM_SETS)
+   Dữ liệu đề nằm ở các file đề (final-exam.js, trees-100.js...) → window.EXAM_SETS
    ========================================================================= */
 
 const STORAGE_KEY_CUSTOM_EXAMS = 'morphology_custom_exams_v1';
@@ -229,7 +229,7 @@ function renderQuestions() {
       <div class="q-header">
         <div class="q-badge-group">
           <span class="q-number">Câu ${q.id}</span>
-          <span class="q-type-tag">Part ${q.part}</span>
+          ${exam.parts ? `<span class="q-type-tag">Part ${q.part}</span>` : ''}
         </div>
         <button type="button" class="bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" data-qid="${q.id}">
           ${isBookmarked ? '⭐ Đã đánh dấu' : '☆ Đánh dấu'}
@@ -404,7 +404,7 @@ function submitAndGradeAll() {
   });
 
   const pct = maxPts ? Math.round(earned / maxPts * 100) : 0;
-  const partsHtml = Object.keys(stats).sort().map(p => {
+  const partsHtml = !exam.parts ? '' : Object.keys(stats).sort().map(p => {
     const st = stats[p];
     const val = pp ? `${st.pts.toFixed(2)}/${st.max.toFixed(2)}` : `${st.correct}/${st.total}`;
     return `<div class="result-stat-box"><div class="result-stat-val">${val}</div>
