@@ -381,3 +381,129 @@ examSet('de-3', 'Đề 3', [
     'dis- + động từ establish → disestablish (V) → + -ment → disestablishment (N) → cuối cùng tiền tố anti- gắn vào danh từ tạo antidisestablishment (N).',
     '[antidisestablishment/N P:anti- [disestablishment/N [disestablish/V P:dis- R:establish/V] S:-ment/N]]')
 ]);
+
+/* ================= [5] ĐỀ UEH 01 (Part A: Morphology, 5.0 điểm) ================= */
+(() => {
+  const T = (part, id, label, prompt, accepted, display, explain, chips, ph) => ({
+    id, label, part, type: 'text', prompt, accepted, displayAnswer: display, explain,
+    placeholder: ph || 'Nhập câu trả lời...', quickChips: chips || undefined, isSingleChoiceChip: !!chips
+  });
+  const hl = w => `<span class="target-highlight">${w}</span>`;
+  const Q = [];
+  let n = 0;
+
+  // I. Roots (0.5)
+  [
+    ['normalize', ['NORM'], 'norm', 'normalize = norm + -al + -ize → gốc: norm.'],
+    ['shortening', ['SHORT'], 'short', 'shortening = short + -en + -ing → gốc: short.'],
+    ['demotivate', ['MOTIVE', '-MOT-', 'MOT'], 'motive (hoặc -mot-)', 'Nếu thầy/cô tính gốc phụ thuộc (bound root) thì ghi -mot-; nếu chỉ xét gốc tự do (free root) thì ghi motive.'],
+    ['mini-hotel', ['HOTEL'], 'hotel', 'mini-hotel = mini- + hotel → gốc: hotel.'],
+    ['affectionately', ['AFFECT'], 'affect', 'affectionately = affect + -ion + -ate + -ly → gốc: affect.'],
+    ['activation', ['ACT'], 'act', 'activation = act + -ive + -ation → gốc: act.'],
+    ['organization', ['ORGAN'], 'organ', 'organization = organ + -ize + -ation → gốc: organ.'],
+    ['disagreeable', ['AGREE'], 'agree', 'disagreeable = dis- + agree + -able → gốc: agree.'],
+    ['international', ['NATION'], 'nation', 'international = inter- + nation + -al → gốc: nation.'],
+    ['reference', ['-FER-', 'FER', 'REFER'], '-fer- (hoặc refer)', 'Nếu tính gốc phụ thuộc (bound root) thì ghi -fer-; nếu chỉ xét gốc tự do (free root) thì ghi refer.']
+  ].forEach(([w, acc, disp, ex], i) => Q.push(T(1, ++n, `I.${i + 1}`, hl(w), acc, disp, ex, null, 'Nhập gốc từ (root)...')));
+
+  // II. Number of morphemes (0.5)
+  [
+    ['untruthfulness', '5', 'un- + true + -th + -ful + -ness'],
+    ['export', '2', 'ex- + -port'],
+    ['atomizers', '4', 'atom + -ize + -er + -s'],
+    ['activists', '4', 'act + -ive + -ist + -s'],
+    ['normalizers', '5', 'norm + -al + -ize + -er + -s'],
+    ['teachers', '3', 'teach + -er + -s'],
+    ['meanings', '3', 'mean + -ing + -s'],
+    ['gangsterdom', '3', 'gang + -ster + -dom'],
+    ['affectionately', '4', 'affect + -ion + -ate + -ly'],
+    ['homophones', '3', 'homo- + -phone + -s']
+  ].forEach(([w, k, split], i) => Q.push(T(2, ++n, `II.${i + 1}`, hl(w), [k], k, `${w} = ${split} → ${k} hình vị.`,
+    ['1', '2', '3', '4', '5', '6'], 'Chọn hoặc nhập số hình vị')));
+
+  // III. Simple / Complex / Compound / Grammatical structure (1.0)
+  const CAT = {
+    S: [['SIMPLE', 'S'], 'Simple'],
+    C: [['COMPLEX', 'C'], 'Complex'],
+    P: [['COMPOUND', 'COMPOUND WORD', 'CPW'], 'Compound'],
+    G: [['GRAMMATICAL STRUCTURE', 'GRAMMATICAL STRUCTURES', 'GS'], 'Grammatical structure']
+  };
+  [
+    ['a copy of War and Peace', 'G', 'Cụm danh từ → cấu trúc ngữ pháp.'],
+    ['extremely', 'C', 'extreme + -ly → từ phức.'],
+    ['apparatus', 'S', 'Chỉ gồm một hình vị tự do → từ đơn.'],
+    ['ice cream', 'P', 'ice + cream → từ ghép.'],
+    ['swimming', 'C', 'swim + -ing → từ phức.'],
+    ['nationwide', 'P', 'nation + wide → từ ghép (hai gốc tự do).'],
+    ['prefer vegetarian food', 'G', 'Cụm động từ → cấu trúc ngữ pháp.'],
+    ['modernize', 'C', 'modern + -ize → từ phức.'],
+    ['glowworm', 'P', 'glow + worm → từ ghép.'],
+    ['sleep', 'S', 'Chỉ gồm một hình vị tự do → từ đơn.'],
+    ['types of allomorphs', 'G', 'Cụm danh từ → cấu trúc ngữ pháp.'],
+    ['cannibal', 'S', 'Chỉ tính là một hình vị → từ đơn.'],
+    ['payee', 'C', 'pay + -ee → từ phức.'],
+    ['a very good student', 'G', 'Cụm danh từ → cấu trúc ngữ pháp.'],
+    ['bad-tempered', 'P', 'bad + temper + -ed → từ ghép (hậu tố gắn vào cả tổ hợp).'],
+    ['contact lens', 'P', 'contact + lens → từ ghép.'],
+    ['high school', 'P', 'high + school → từ ghép.'],
+    ['reaction', 'C', 're- + act + -ion → từ phức.'],
+    ['living room', 'P', 'living + room → từ ghép.'],
+    ['workman', 'P', 'work + man → từ ghép.']
+  ].forEach(([item, k, ex], i) => Q.push(T(3, ++n, `III.${i + 1}`, hl(item), CAT[k][0], CAT[k][1], ex,
+    ['Simple', 'Complex', 'Compound', 'Grammatical structure'], 'Chọn: Simple / Complex / Compound / Grammatical structure')));
+
+  // IV. Complete each statement, no more than TWO words (2.0)
+  [
+    ['________ which are always suffixes in English, perform a grammatical function; they are representatives of grammatical categories.',
+      ['INFLECTIONAL AFFIXES', 'INFLECTIONAL MORPHEMES'], 'inflectional affixes', 'Phụ tố biến hình (inflectional affixes) trong tiếng Anh luôn là hậu tố và thực hiện chức năng ngữ pháp.'],
+    ['The past tense form of the verb <i>run</i> is <i>ran</i>, in which the vowel <i>u</i> is replaced by <i>a</i> is a morphologically conditioned ________ allomorph.',
+      ['REPLACIVE'], 'replacive', 'run → ran: nguyên âm u bị thay bằng a nên là tha hình vị thay thế (replacive), do hình thái quy định.'],
+    ['________ is a word formation process in which two words are fused into one.',
+      ['BLENDING'], 'blending', 'Ghép trộn (blending): hai từ hòa vào làm một, ví dụ brunch = breakfast + lunch.'],
+    ['A ________ word may consist of a free morpheme and a bound morpheme.',
+      ['COMPLEX'], 'complex', 'Từ phức (complex word) có thể gồm một hình vị tự do và một hình vị phụ thuộc.'],
+    ['________ affixes do not always change the part of speech of the word to which they are added.',
+      ['DERIVATIONAL'], 'derivational', 'Phụ tố phái sinh không phải lúc nào cũng đổi từ loại (ví dụ un- trong unkind).'],
+    ['The word <i>uncertain</i> is a complex word with ________ as an IC.',
+      ['CERTAIN', 'FREE BASE'], 'certain (hoặc free base)', 'uncertain = un- | certain: thành tố trực tiếp (IC) là gốc tự do certain.'],
+    ['Compound words have at least two ________ with or without bound morphemes.',
+      ['FREE BASES', 'FREE BASE', 'FREE MORPHEMES', 'FREE MORPHEME'], 'free bases (hoặc free morphemes)', 'Từ ghép có ít nhất hai gốc tự do, có hoặc không kèm hình vị phụ thuộc.'],
+    ['In English, there are over sixty common ________.',
+      ['DERIVATIONAL SUFFIXES', 'SUFFIXES', 'DERIVATIONAL PREFIXES', 'PREFIXES'], 'derivational suffixes (hoặc prefixes)',
+      'Lưu ý: câu này lấy từ slide riêng của UEH, không có trong sách Tô Minh Thanh; bạn đối chiếu lại slide trên lớp cho khớp.'],
+    ['Adverbializers are affixes which form adverbs when added to a ________.',
+      ['BASE', 'STEM', 'ROOT'], 'base (hoặc stem / root)', 'Hậu tố tạo trạng từ (adverbializer) được gắn vào một base (hoặc stem / root).'],
+    ['________ is the second major influence on English.',
+      ['FRENCH', 'LATIN'], 'French (hoặc Latin)', 'Lưu ý: câu này thuộc phần lịch sử từ vựng trong slide UEH; tùy tài liệu xếp French hay Latin đứng thứ hai, bạn đối chiếu lại slide lớp.']
+  ].forEach(([text, acc, disp, ex], i) => Q.push(T(4, ++n, `IV.${i + 1}`, text, acc, disp, ex, null, 'Nhập đáp án (tối đa 2 từ)...')));
+
+  // V. Word-formation process (1.0)
+  [
+    ['brain drain', ['COMPOUNDING', 'COMPOUND'], 'compounding', 'Ghép hai từ brain + drain.'],
+    ['slowly', ['AFFIXATION', 'SUFFIXATION', 'DERIVATION'], 'affixation (hoặc suffixation / derivation)', 'Thêm hậu tố -ly vào slow.'],
+    ['sushi', ['BORROWING'], 'borrowing', 'Vay mượn từ tiếng Nhật.'],
+    ['PTA (Parent Teacher Association)', ['ACRONYMY', 'ACRONYM', 'INITIALISM'], 'acronymy (hoặc initialism)', 'Viết tắt từ các chữ cái đầu của Parent Teacher Association.'],
+    ['televise (from television)', ['BACK-FORMATION', 'BACK FORMATION', 'BACKFORMATION'], 'back-formation', 'Cấu tạo ngược: bỏ phần đuôi của danh từ television để tạo động từ.'],
+    ['to chair (a meeting)', ['CONVERSION'], 'conversion', 'Danh từ chair chuyển thành động từ mà không đổi hình thức.'],
+    ['kodak', ['COINAGE'], 'coinage', 'Tên thương hiệu tự đặt hoàn toàn mới.'],
+    ['frenemy (from friend and enemy)', ['BLENDING'], 'blending', 'Ghép trộn friend + enemy.'],
+    ['exam (from examination)', ['CLIPPING'], 'clipping', 'Cắt bớt phần cuối của examination.'],
+    ['quack', ['ONOMATOPOEIA', 'ECHOISM'], 'onomatopoeia (hoặc echoism)', 'Từ mô phỏng âm thanh tự nhiên (tiếng vịt kêu).']
+  ].forEach(([w, acc, disp, ex], i) => Q.push(T(5, ++n, `V.${i + 1}`, hl(w), acc, disp, ex,
+    ['Affixation', 'Compounding', 'Conversion', 'Clipping', 'Blending', 'Back-formation', 'Borrowing', 'Acronymy', 'Coinage', 'Onomatopoeia', 'Proper name'],
+    'Chọn hoặc nhập tên quá trình tạo từ')));
+
+  window.EXAM_SETS.push({
+    id: 'ueh-01',
+    title: 'Đề UEH 01 (Part A: Morphology)',
+    partPoints: { 1: 0.5, 2: 0.5, 3: 1, 4: 2, 5: 1 },
+    parts: {
+      1: { short: 'Phần I', title: 'I. WRITE THE ROOTS OF THE FOLLOWING WORDS (0.5 mark)', desc: 'Viết gốc từ (root) của từ đã cho. Câu 3 và 10: ghi bound root (-mot-, -fer-) hoặc free root (motive, refer) đều được.' },
+      2: { short: 'Phần II', title: 'II. IDENTIFY THE NUMBER OF MORPHEMES (0.5 mark)', desc: 'Ghi số hình vị của từ. Ví dụ: building → 2; livened → 3.' },
+      3: { short: 'Phần III', title: 'III. SIMPLE / COMPLEX / COMPOUND / GRAMMATICAL STRUCTURE (1.0 mark)', desc: 'Phân loại mục đã cho. Ví dụ: eater → Complex.' },
+      4: { short: 'Phần IV', title: 'IV. COMPLETE EACH STATEMENT (no more than TWO words) (2.0 marks)', desc: 'Điền tối đa hai từ vào chỗ trống.' },
+      5: { short: 'Phần V', title: 'V. WORD-FORMATION PROCESS (1.0 mark)', desc: 'Nêu quá trình tạo từ. Ví dụ: brunch → blending; guy → proper name.' }
+    },
+    questions: Q
+  });
+})();
