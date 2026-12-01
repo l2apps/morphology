@@ -198,16 +198,17 @@ function renderQuestions() {
 
     let feedbackHtml = '';
     if (revealed && q.type !== 'tree') {
+      const explainHtml = q.explain ? `<div class="explain">💡 ${escapeHtml(q.explain)}</div>` : '';
       feedbackHtml = correct
-        ? `<div class="feedback-box correct">✅ <strong>Chính xác!</strong> Đáp án: <strong>${q.displayAnswer}</strong></div>`
-        : `<div class="feedback-box wrong">❌ <strong>Chưa chính xác.</strong> Đáp án đúng: <strong>${q.displayAnswer}</strong></div>`;
+        ? `<div class="feedback-box correct">✅ <strong>Chính xác!</strong> Đáp án: <strong>${q.displayAnswer}</strong>${explainHtml}</div>`
+        : `<div class="feedback-box wrong">❌ <strong>Chưa chính xác.</strong> Đáp án đúng: <strong>${q.displayAnswer}</strong>${explainHtml}</div>`;
     }
 
     card.innerHTML = `
       <div class="q-header">
         <div class="q-badge-group">
-          <span class="q-number">Câu ${q.id}</span>
-          ${exam.parts ? `<span class="q-type-tag">Part ${q.part}</span>` : ''}
+          <span class="q-number">Câu ${escapeHtml(q.label || q.id)}</span>
+          ${exam.parts ? `<span class="q-type-tag">${(exam.parts[q.part] && exam.parts[q.part].short) || 'Part ' + q.part}</span>` : ''}
         </div>
         <button type="button" class="bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" data-qid="${q.id}">
           ${isBookmarked ? '⭐ Đã đánh dấu' : '☆ Đánh dấu'}
@@ -386,7 +387,7 @@ function submitAndGradeAll() {
     const st = stats[p];
     const val = pp ? `${st.pts.toFixed(2)}/${st.max.toFixed(2)}` : `${st.correct}/${st.total}`;
     return `<div class="result-stat-box"><div class="result-stat-val">${val}</div>
-            <div class="result-stat-lbl">Part ${p}${pp ? ' (điểm)' : ''}</div></div>`;
+            <div class="result-stat-lbl">${(exam.parts[p] && exam.parts[p].short) || 'Part ' + p}${pp ? ' (điểm)' : ''}</div></div>`;
   }).join('');
 
   $('resultGrid').innerHTML = `
