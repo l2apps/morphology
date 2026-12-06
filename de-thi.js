@@ -570,3 +570,237 @@ examSet('de-4', 'Đề 4', [
     questions: Q
   });
 })();
+
+/* ================= LUYỆN NHANH (tổng hợp 4 bài) ================= */
+(() => {
+  const Q = [];
+  let n = 0;
+  const add = (part, label, q) => Q.push({ ...q, id: ++n, part, label });
+  const T = (prompt, accepted, display, explain, chips, ph) => ({
+    type: 'text', prompt, accepted, displayAnswer: display, explain, placeholder: ph || 'Nhập câu trả lời...',
+    quickChips: chips || undefined, isSingleChoiceChip: !!chips
+  });
+  const hl = w => `<span class="target-highlight">${w}</span>`;
+  const sent = s => s.replace(/\{(.+?)\}/g, '<span class="target-highlight">$1</span>');
+  const words = s => '<div class="word-list-row">' + s.split(' ').map(w =>
+    '<span>' + w.replace(/\[(.+?)\]/g, '<span class="base-underline">$1</span>') + '</span>').join('') + '</div>';
+
+  /* ---- A. Word formation (40 trắc nghiệm) ---- */
+  [
+    ['"Smog" (smoke + fog) is formed by which process?', 'Clipping|Acronym|Blending|Back-formation', 'C', 'Ghép trộn smoke + fog.'],
+    ['The word "ad" is formed from "advertisement" by which process?', 'Blending|Clipping|Acronym|Back-formation', 'B', 'Cắt bớt từ advertisement.'],
+    ['"UNESCO" is formed from "United Nations Educational, Scientific and Cultural Organization" by which process?', 'Acronym|Blending|Back-formation|Clipping', 'A', 'Viết tắt từ các chữ cái đầu và đọc thành một từ.'],
+    ['The word "exam" is formed from "examination" by which process?', 'Clipping|Coinage|Blending|Acronym', 'A', 'Cắt bớt đuôi của examination.'],
+    ['"Motel" (motor + hotel) is formed by which process?', 'Blending|Clipping|Acronym|Coinage', 'A', 'Ghép trộn motor + hotel.'],
+    ['The word "frat" is formed from "fraternity" by which process?', 'Acronym|Clipping|Blending|Coinage', 'B', 'Cắt bớt từ fraternity.'],
+    ['The word "photo" is formed from "photograph" by which process?', 'Blending|Back-formation|Clipping|Acronym', 'C', 'Cắt bớt từ photograph.'],
+    ['"Telex" (teleprinter + exchange) is formed by which process?', 'Blending|Clipping|Acronym|Coinage', 'A', 'Ghép trộn teleprinter + exchange.'],
+    ['The word "lab" is formed from "laboratory" by which process?', 'Blending|Clipping|Coinage|Acronym', 'B', 'Cắt bớt từ laboratory.'],
+    ['"AIDS" is formed from "Acquired Immune Deficiency Syndrome" by which process?', 'Acronym|Blending|Back-formation|Clipping', 'A', 'Viết tắt từ các chữ cái đầu và đọc thành một từ.'],
+    ['The word "memo" is formed from "memorandum" by which process?', 'Clipping|Blending|Back-formation|Borrowing', 'A', 'Cắt bớt từ memorandum.'],
+    ['"Interpol" (international + police) is formed by which process?', 'Back-formation|Blending|Acronym|Clipping', 'B', 'Ghép trộn international + police.'],
+    ['The word "math" is formed from "mathematics" by which process?', 'Acronym|Clipping|Blending|Coinage', 'B', 'Cắt bớt từ mathematics.'],
+    ['The word "gym" is formed from "gymnasium" by which process?', 'Back-formation|Clipping|Blending|Acronym', 'B', 'Cắt bớt từ gymnasium.'],
+    ['"Blog" (web + log) is formed by which process?', 'Back-formation|Blending|Acronym|Borrowing', 'B', 'Ghép trộn web + log.'],
+    ['The word "phone" is formed from "telephone" by which process?', 'Blending|Back-formation|Clipping|Acronym', 'C', 'Cắt bớt từ telephone.'],
+    ['"WiFi" (wireless + fidelity) is formed by which process?', 'Blending|Clipping|Acronym|Coinage', 'A', 'Theo đề: ghép wireless + fidelity → blending (lưu ý: Wi-Fi thực ra là một tên thương hiệu).'],
+    ['The word "fan" is formed from "fanatic" by which process?', 'Blending|Back-formation|Clipping|Acronym', 'C', 'Cắt bớt từ fanatic.'],
+    ['The word "wig" is formed from "periwig" by which process?', 'Clipping|Blending|Coinage|Borrowing', 'A', 'Cắt bớt phần đầu của periwig.'],
+    ['"Electrocute" (electricity + execute) is formed by which process?', 'Blending|Clipping|Acronym|Coinage', 'A', 'Ghép trộn electricity + execute.'],
+    ['The word "demo" is formed from "demonstration" by which process?', 'Back-formation|Clipping|Acronym|Blending', 'B', 'Cắt bớt từ demonstration.'],
+    ['"Fruice" (fruit + juice) is formed by which process?', 'Blending|Acronym|Clipping|Coinage', 'A', 'Ghép trộn fruit + juice.'],
+    ['The word "doc" is formed from "doctor" by which process?', 'Clipping|Blending|Back-formation|Borrowing', 'A', 'Cắt bớt từ doctor.'],
+    ['The word "vet" is formed from "veterinarian" by which process?', 'Acronym|Clipping|Blending|Coinage', 'B', 'Cắt bớt từ veterinarian.'],
+    ['"Slanguage" (slang + language) is formed by which process?', 'Acronym|Blending|Back-formation|Borrowing', 'B', 'Ghép trộn slang + language.'],
+    ['The word "cab" is formed from "cabriolet" by which process?', 'Clipping|Blending|Back-formation|Borrowing', 'A', 'Cắt bớt từ cabriolet.'],
+    ['The word "van" is formed from "caravan" by which process?', 'Clipping|Blending|Back-formation|Borrowing', 'A', 'Cắt bớt phần đầu của caravan.'],
+    ['"VIP" is formed from "Very Important Person" by which process?', 'Blending|Clipping|Acronym|Coinage', 'C', 'Viết tắt từ các chữ cái đầu của Very Important Person.'],
+    ['The word "champ" is formed from "champion" by which process?', 'Acronym|Clipping|Blending|Coinage', 'B', 'Cắt bớt từ champion.'],
+    ['The combination of "happening + circumstances" to form "happenstance" is which process?', 'Clipping|Acronym|Blending|Back-formation', 'C', 'Ghép trộn happening + circumstance.'],
+    ['The word "taxi" is formed from "taximeter cabriolet" by which process?', 'Back-formation|Clipping|Acronym|Blending', 'B', 'Cắt bớt từ taximeter cabriolet (taxicab).'],
+    ['The word "Mike" is formed from "Michael" by which process?', 'Clipping|Blending|Back-formation|Borrowing', 'A', 'Cắt bớt tên Michael.'],
+    ['The word "fridge" is formed from "refrigerator" by which process?', 'Blending|Clipping|Coinage|Acronym', 'B', 'Cắt bớt ở cả hai đầu từ refrigerator.'],
+    ['The word "Beth" is formed from "Elizabeth" by which process?', 'Back-formation|Clipping|Acronym|Blending', 'B', 'Cắt bớt tên Elizabeth.'],
+    ['The word "hankie" is formed from "handkerchief" by which process?', 'Clipping|Blending|Coinage|Borrowing', 'A', 'Cắt bớt handkerchief (thêm -ie).'],
+    ['The word "ref" is formed from "referee" by which process?', 'Blending|Clipping|Coinage|Acronym', 'B', 'Cắt bớt từ referee.'],
+    ['The word "psych" is formed from "psychology" by which process?', 'Blending|Clipping|Coinage|Acronym', 'B', 'Cắt bớt từ psychology.'],
+    ['The word "nightie" is formed from "nightgown" by which process?', 'Clipping|Blending|Back-formation|Acronym', 'A', 'Cắt bớt nightgown (thêm -ie).'],
+    ['The word "Maggie" is formed from "Margaret" by which process?', 'Clipping|Blending|Coinage|Borrowing', 'A', 'Cắt bớt tên Margaret (thêm -ie).'],
+    ['The word "prof" is formed from "professor" by which process?', 'Back-formation|Clipping|Borrowing|Blending', 'B', 'Cắt bớt từ professor.']
+  ].forEach(([p, o, a, ex], i) => add(1, `A${i + 1}`, mcq(0, p, o.split('|'), a, ex)));
+
+  /* ---- B. Đặc điểm của từ: điền vào chỗ trống ---- */
+  const BANK = ['compound', 'positional mobility', 'idiomatic', 'simple', 'equal stress', 'indivisible', 'complex', 'semantic', 'primary-secondary', 'indivisibility', 'internal stability', 'syntactic'];
+  [
+    ['The characteristic of ____ ensures that a word cannot be split or have elements inserted without losing its meaning.', ['INDIVISIBILITY'], 'indivisibility', 'Indivisibility (tính không thể chia cắt): không tách hoặc chèn được yếu tố vào từ mà không mất nghĩa.'],
+    ['The fixed order of morphemes within a word is referred to as ____.', ['INTERNAL STABILITY'], 'internal stability', 'Internal stability (ổn định nội tại): trật tự hình vị trong từ là cố định.'],
+    ['Words can move within a sentence while retaining their meaning due to their ____.', ['POSITIONAL MOBILITY'], 'positional mobility', 'Positional mobility (sự chuyển động về mặt vị trí): từ di chuyển được như một khối trong câu.'],
+    ['A ____ word consists of one free root and may include inflectional suffixes.', ['SIMPLE'], 'simple', 'Từ đơn: một gốc tự do, có thể kèm hậu tố biến hình.'],
+    ['A word that consists of derivational affixes and one root, changing its meaning or part of speech, is called a ____ word.', ['COMPLEX'], 'complex', 'Từ phức: gốc + phụ tố phái sinh, đổi nghĩa hoặc từ loại.'],
+    ['A ____ word is formed by combining two or more free roots to create a new meaning.', ['COMPOUND'], 'compound', 'Từ ghép: kết hợp từ hai gốc tự do trở lên để tạo nghĩa mới.'],
+    ['In compound words, the ____ stress pattern helps distinguish them from grammatical structures with equal stress.', ['PRIMARY-SECONDARY', 'PRIMARY SECONDARY'], 'primary-secondary', 'Từ ghép có trọng âm chính – phụ; cấu trúc ngữ pháp có trọng âm bằng nhau.'],
+    ['The ____ order of morphemes within a word is referred to as its internal stability.', ['SYNTACTIC'], 'syntactic', 'Theo key đề: syntactic (cú pháp).'],
+    ['Compound words are ____ units, meaning they cannot be broken apart like phrases.', ['INDIVISIBLE'], 'indivisible', 'Từ ghép là đơn vị bất khả phân, không tách rời như cụm từ.'],
+    ['The ____ feature of compound words refers to their specialized, idiomatic meanings that are not directly derived from their parts.', ['SEMANTIC'], 'semantic', 'Đặc điểm ngữ nghĩa (semantic): nghĩa chuyên biệt, thành ngữ.'],
+    ['The word "bookshelf" is an example of a ____ word because it combines two free roots to create a new meaning.', ['COMPOUND'], 'compound', 'bookshelf = book + shelf (hai gốc tự do).'],
+    ['The word "happiness" is a ____ word because it consists of a root and a derivational affix that changes its part of speech.', ['COMPLEX'], 'complex', 'happiness = happy + -ness (ADJ → N).'],
+    ['The word "run" is a ____ word because it consists of a single free root without any affixes.', ['SIMPLE'], 'simple', 'run chỉ có một gốc tự do.'],
+    ['The stress pattern in the grammatical structure "black board" is ____, which distinguishes it from a compound word like "blackboard."', ['EQUAL STRESS'], 'equal stress', 'Cấu trúc ngữ pháp có trọng âm bằng nhau (equal stress).'],
+    ['The meaning of the compound word "firefly" is an example of an ____ meaning, as it does not directly come from the combination of "fire" and "fly."', ['IDIOMATIC'], 'idiomatic', 'Idiomatic (thành ngữ): nghĩa không suy trực tiếp từ các thành tố.']
+  ].forEach(([s, acc, d, ex], i) => add(2, `B${i + 1}`, T(s, acc, d, ex, BANK, 'Chọn từ trong khung hoặc tự nhập')));
+
+  /* ---- C. Compound (C) hay Grammatical structure (GS) ---- */
+  const CGS = { C: [['C', 'COMPOUND', 'CPW'], 'C'], GS: [['GS', 'GRAMMATICAL STRUCTURE'], 'GS'] };
+  [
+    ['She bought a new {blackboard} for the classroom.', 'C', 'blackboard: từ ghép (tấm bảng đen).'],
+    ['The cat sat on a {black board} in the shed.', 'GS', 'black board: cụm danh từ thông thường (tấm ván màu đen).'],
+    ['He\'s known for his {bullseye} accuracy in darts.', 'C', 'bullseye: từ ghép, nghĩa chuyên biệt là hồng tâm (chính giữa bia).'],
+    ['The archer aimed at the {bull\'s eye} on the target.', 'GS', 'Theo key đề: GS (mắt của con bò đực).'],
+    ['They enjoyed a {sit-down} dinner together.', 'C', 'sit-down (tính từ): bữa tối được phục vụ tại bàn.'],
+    ['She asked him to {sit down} on the couch.', 'GS', 'sit down: cụm động từ thông thường.'],
+    ['The recipe calls for a {pinch of salt}.', 'C', 'Theo key đề: C (chỉ định lượng, "một nhúm muối").'],
+    ['He felt a {pinch} on his arm during the game.', 'GS', 'Theo key đề: GS (pinch ở đây là cái véo, một vết đau nhói).'],
+    ['That\'s a classic {rags-to-riches} story.', 'C', 'rags-to-riches: từ ghép, đi từ hai bàn tay trắng đến giàu có.'],
+    ['She went from {rags to riches} after hard work.', 'GS', 'rags to riches: cấu trúc ngữ pháp (cụm giới từ).'],
+    ['He\'s a {self-made} entrepreneur.', 'C', 'self-made: từ ghép (tự thân lập nghiệp).'],
+    ['She made {herself} a cup of tea.', 'GS', 'Theo key đề: GS (đại từ phản thân).'],
+    ['The team played in the {World Cup} last year.', 'C', 'World Cup: danh từ ghép, tên giải đấu.'],
+    ['They drank from a {world cup} made of gold.', 'GS', 'world cup: cụm danh từ (chiếc cúp tầm cỡ thế giới).'],
+    ['Her {heart-to-heart} talk resolved the issue.', 'C', 'heart-to-heart: từ ghép (chân thành, thẳng thắn).']
+  ].forEach(([s, k, ex], i) => add(3, `C${i + 1}`, T(sent(s), CGS[k][0], CGS[k][1], ex, ['C', 'GS'], 'Chọn C (compound) hoặc GS')));
+
+  /* ---- D. Phân loại S / C-FB / C-BB / CpW / GS ---- */
+  const CLS = ['S', 'C-FB', 'C-BB', 'CpW', 'GS'];
+  [
+    ['act', 'S', 'act chỉ có một hình vị tự do.'], ['react', 'C-FB', 're- + act (act là gốc tự do).'],
+    ['storekeeper', 'CpW', 'store + keeper: hai gốc tự do.'], ['passbook', 'CpW', 'pass + book: hai gốc tự do.'],
+    ['apparatus', 'S', 'chỉ tính là một hình vị.'], ['detain', 'C-BB', 'de- + -tain (cả hai đều phụ thuộc).'],
+    ['recur', 'C-BB', 're- + -cur (cả hai đều phụ thuộc).'], ['current', 'C-BB', 'cur- + -ent (cả hai đều phụ thuộc).'],
+    ['unearth', 'C-FB', 'un- + earth (earth là gốc tự do).'], ['referee', 'C-FB', 'refer + -ee (refer là gốc tự do).'],
+    ['solve', 'S', 'solve chỉ có một hình vị tự do.'], ['dissolve', 'C-FB', 'dis- + solve (solve là gốc tự do).'],
+    ['highlander', 'C-FB', 'highland + -er (highland là gốc tự do).'], ['biochemical', 'C-FB', 'bio- + chemical (chemical là gốc tự do).'],
+    ['inaccessible', 'C-FB', 'in- + accessible (accessible là dạng tự do; access + -ible).']
+  ].forEach(([w, k, ex], i) => add(4, `D${i + 1}`, T(hl(w), [k === 'CpW' ? 'CPW' : k.toUpperCase(), ...(k === 'CpW' ? ['CP', 'COMPOUND'] : [])], k, ex, CLS, 'Chọn: S / C-FB / C-BB / CpW / GS')));
+
+  /* ---- E. Hình vị phụ thuộc (bound morphemes) ---- */
+  [
+    ['speaker', ['-ER'], '-er', 'speak + -er: -er là hậu tố (hình vị phụ thuộc).'],
+    ['kingdom', ['-DOM'], '-dom', 'king + -dom.'],
+    ['phonemic', ['-IC', 'PHON-', 'PHONE-;-IC', 'PHON-;-IC'], '-ic (hoặc phone- ; -ic / phon-)', 'phonemic = phoneme + -ic; có thể coi phon(e)- cũng là gốc phụ thuộc.'],
+    ['idolize', ['-IZE'], '-ize', 'idol + -ize.'],
+    ['selective', ['-IVE'], '-ive', 'select + -ive.'],
+    ['delivery', ['-Y'], '-y', 'deliver + -y.'],
+    ['retry', ['RE-'], 're-', 're- + try.'],
+    ['biography', ['BIO-', 'BIO'], 'bio-', 'bio- + -graphy: bio- là gốc phụ thuộc.'],
+    ['undone', ['UN-'], 'un-', 'un- + done.'],
+    ['infamous', ['IN-;-OUS'], 'in- ; -ous', 'in- + fame + -ous: hai hình vị phụ thuộc là in- và -ous.']
+  ].forEach(([w, acc, d, ex], i) => add(5, `E${i + 1}`, T(hl(w), acc, d, ex, null, 'Ví dụ: -en (nhiều hình vị: ngăn cách bằng dấu ;)')));
+
+  /* ---- F. Gốc từ (root) ---- */
+  [
+    ['womanly', 'woman', 'womanly = woman + -ly.'], ['endear', 'dear', 'endear = en- + dear.'], ['failure', 'fail', 'failure = fail + -ure.'],
+    ['famous', 'fame', 'famous = fame + -ous.'], ['pretest', 'test', 'pretest = pre- + test.'], ['lighten', 'light', 'lighten = light + -en.'],
+    ['unlikely', 'like', 'unlikely = un- + like + -ly.'], ['befriend', 'friend', 'befriend = be- + friend.'],
+    ['dreamed', 'dream', 'dreamed = dream + -ed.'], ['falsify', 'false', 'falsify = false + -ify.']
+  ].forEach(([w, r, ex], i) => add(6, `F${i + 1}`, T(hl(w), [r.toUpperCase()], r, ex, null, 'Ví dụ: darken → dark')));
+
+  /* ---- G. Gốc từ + free (F) / bound (B) ---- */
+  const rootFB = (roots, fb) => roots.flatMap(r => [`${r} (${fb})`, `${r}(${fb})`, `${r} ${fb}`, `${r}${fb}`].map(s => s.toUpperCase()));
+  [
+    ['portable', ['port-'], 'B', 'port- (carry) là gốc phụ thuộc.'], ['include', ['-clude'], 'B', '-clude là gốc phụ thuộc.'],
+    ['childish', ['child'], 'F', 'child là gốc tự do.'], ['postwar', ['war'], 'F', 'war là gốc tự do.'],
+    ['preface', ['-face'], 'B', '-face là gốc phụ thuộc.'], ['annual', ['ann-', 'annu-'], 'B', 'ann- / annu- (year) là gốc phụ thuộc.'],
+    ['eject', ['-ject'], 'B', '-ject (throw) là gốc phụ thuộc.'], ['recur', ['-cur'], 'B', '-cur là gốc phụ thuộc.'],
+    ['mortal', ['mort-'], 'B', 'mort- (death) là gốc phụ thuộc.'], ['geology', ['geo-'], 'B', 'geo- (earth) là gốc phụ thuộc.']
+  ].forEach(([w, roots, fb, ex], i) => add(7, `G${i + 1}`, T(hl(w), rootFB(roots, fb),
+    `${roots[0]} (${fb})` + (roots.length > 1 ? ` / ${roots[1]} (${fb})` : ''), `${ex} Quy ước: gốc tự do không có gạch nối, gốc phụ thuộc có gạch nối.`, null, 'Ví dụ: dark (F)  hoặc  -ceive (B)')));
+
+  /* ---- H. Nghĩa của gốc phụ thuộc ---- */
+  [
+    ['sui[cide] patri[cide] pesti[cide] herbi[cide]', ['KILL', 'KILLING'], 'kill', '-cide: giết.'],
+    ['[or]al [or]ation [or]acle [or]ator', ['SPEAK', 'MOUTH', 'SAY'], 'speak / mouth', 'or-: nói / miệng.'],
+    ['[aqu]arium [aqu]educt [aqu]atic [aqu]aplane', ['WATER'], 'water', 'aqu(a)-: nước.'],
+    ['[mort]uary [mort]al [mori]bund im[mort]al', ['DEATH', 'DIE', 'DEAD'], 'death', 'mort- / mori-: cái chết.'],
+    ['[corp]s [corp]se [corp]oration [corp]oreal', ['BODY'], 'body', 'corp-: cơ thể.'],
+    ['[ten]able [ten]ant [ten]ure [ten]acious', ['HOLD'], 'hold', 'ten-: giữ.'],
+    ['[pend]ulum [pend]ant sus[pend]ers im[pend]ing', ['HANG'], 'hang', 'pend-: treo.'],
+    ['[man]ual [man]icure [man]uscript [man]acle', ['HAND'], 'hand', 'man-: bàn tay.'],
+    ['e[ject] in[ject] re[ject] pro[ject]ile', ['THROW'], 'throw', '-ject: ném.'],
+    ['[aer]oponic [aer]osol [aer]obic [aer]obat', ['AIR'], 'air', 'aer(o)-: không khí.']
+  ].forEach(([w, acc, d, ex], i) => add(8, `H${i + 1}`, T(words(w), acc, d, ex, null, 'Nhập nghĩa tiếng Anh (ví dụ: audience audible → hear)')));
+
+  /* ---- QUICK TEST 3 ---- */
+  // 1. điền từ vào chỗ trống (mỗi ô trống là một câu)
+  const BOX = ['can', 'cannot', 'only', 'never', 'maintain', 'change', 'create', 'destroy', 'ignore'];
+  [
+    ['Derivational morphemes (1) ____ be prefixes and suffixes, while inflectional morphemes are (2) ____ suffixes.', ['can', 'only'], 'Phụ tố phái sinh có thể là tiền tố và hậu tố; phụ tố biến hình chỉ là hậu tố.'],
+    ['Derivational morphemes (1) ____ new words and (2) ____ the original meaning.', ['create', 'change'], 'Phụ tố phái sinh tạo từ mới và làm đổi nghĩa gốc.'],
+    ['In derivational morphemes, prefixes (1) ____ word forms, but suffixes (2) ____ word forms.', ['maintain', 'change'], 'Tiền tố thường giữ nguyên từ loại, còn hậu tố thường đổi từ loại.'],
+    ['Inflectional suffixes (1) ____ grammatical functions of a word.', ['change'], 'Hậu tố biến hình làm thay đổi chức năng ngữ pháp của từ.'],
+    ['Inflectional morphemes (1) ____ new forms of the word and (2) ____ the meaning.', ['create', 'maintain'], 'Phụ tố biến hình tạo dạng mới của từ nhưng giữ nguyên nghĩa.']
+  ].forEach(([s, ans, ex], i) => ans.forEach((a, j) => add(9, `QT1.${i + 1}${'ab'[j]}`,
+    T(`${s}<br><b>Điền ô trống số (${j + 1}):</b>`, [a.toUpperCase()], a, ex, BOX, 'Chọn từ trong khung')))); 
+
+  // 2. DS hay IS
+  [
+    ['prince', 's', '', 'IS', 'princes: -s số nhiều → biến tố.'], ['quick', 'ly', '', 'IS', 'quickly: -ly (L1) → biến tố.'],
+    ['princ', 'ess', '', 'DS', 'princess: -ess tạo danh từ chỉ giống cái → phái sinh.'], ['brother', 'ly', '', 'DS', 'brotherly: -ly (L2) đổi cả từ loại và nghĩa → phái sinh.'],
+    ['friendli', 'er', '', 'IS', 'friendlier: -er so sánh hơn (E1) → biến tố.'], ['respect', 'able', '', 'DS', 'respectable: -able đổi từ loại và nghĩa (tôn trọng → đáng kính) → phái sinh.'],
+    ['young', 'er', '', 'IS', 'younger: -er so sánh hơn (E1) → biến tố.'], ['weav', 'er', '', 'DS', 'weaver: -er (E2) dệt → thợ dệt → phái sinh.'],
+    ['clean', 'ly', '', 'IS', 'cleanly: -ly (L1) → biến tố.'], ['learn', 'er', '', 'DS', 'learner: -er (E2) → phái sinh.'],
+    ['glimm', 'er', '', 'DS', 'glimmer: -er (E3); không phải so sánh hơn nên là phái sinh.'], ['griev', 'ance', '', 'DS', 'grievance: -ance → phái sinh.'],
+    ['sputt', 'er', '', 'DS', 'sputter: -er (E3) → phái sinh.'], ['bright', 'en', '', 'DS', 'brighten: -en (sáng → làm cho sáng lên) → phái sinh.'],
+    ['sunn', 'y', '', 'DS', 'sunny: -y (mặt trời → có nhiều nắng) → phái sinh.']
+  ].forEach(([a, b, c, k, ex], i) => add(10, `QT2.${i + 1}`, T(`${a}${U(b)}${c}`, [k], k, ex, ['DS', 'IS'], 'Chọn DS (derivational) hoặc IS (inflectional)')));
+
+  // 3. F / B / I / D
+  const FBID = ['F', 'B', 'B and D', 'B and I'];
+  const FBID_ACC = { 'F': ['F'], 'B': ['B'], 'B and D': ['B AND D', 'B & D', 'B+D', 'B;D'], 'B and I': ['B AND I', 'B & I', 'B+I', 'B;I'] };
+  [
+    ['mis', 'treat', 'ment', 'F', 'treat là hình vị tự do (mis- + treat + -ment).'],
+    ['', 'un', 'grateful', 'B and D', 'un- vừa là hình vị phụ thuộc (B) vừa là phái sinh (D).'],
+    ['', 'anti', 'social', 'B and D', 'anti- là hình vị phụ thuộc và phái sinh.'],
+    ['', 'liber', 'ation', 'B', 'Theo đáp án của thầy: B (liber- là gốc phụ thuộc, không phải hình vị tự do).'],
+    ['string', 's', '', 'B and I', '-s số nhiều là hình vị phụ thuộc và biến tố.'],
+    ['friend', 'less', '', 'B and D', '-less là hình vị phụ thuộc và phái sinh.'],
+    ['', 'lingu', 'istics', 'B', 'Theo đáp án của thầy: B (lingu- là gốc phụ thuộc).'],
+    ['help', 'ed', '', 'B and I', '-ed là hình vị phụ thuộc và biến tố.'],
+    ['un', 'invite', 'd', 'F', 'invite là hình vị tự do.'],
+    ['pack', 'age', '', 'B and D', '-age là hình vị phụ thuộc và phái sinh.']
+  ].forEach(([pre, mid, post, k, ex], i) => add(11, `QT3.${i + 1}`, T(`${pre}${U(mid)}${post}`, FBID_ACC[k], k, ex, FBID, 'Chọn F / B / B and D / B and I')));
+
+  // 4. Nhận diện -ly1/2/3, -er1/2/3, -ing1/2/3
+  const SUFF = ['L1', 'L2', 'L3', 'E1', 'E2', 'E3', 'I1', 'I2', 'I3'];
+  [
+    [`The witness testified false${U('ly')}.`, 'L1', '-ly (L1) biến tố: tạo trạng từ từ tính từ false.'],
+    [`Gilbert has a dead${U('ly')} wit.`, 'L2', '-ly (L2) phái sinh: dead + -ly → tính từ.'],
+    [`Jimmy received a week${U('ly')} allowance.`, 'L2', 'Theo đáp án của thầy: L2.'],
+    [`It was a coward${U('ly')} act!`, 'L2', '-ly (L2) phái sinh: coward + -ly → tính từ (hèn nhát).'],
+    [`The fight${U('er')} weighed in at 150 pounds.`, 'E2', '-er (E2) phái sinh: fight + -er → danh từ chỉ người (võ sĩ).'],
+    [`He was tough${U('er')} than he looked.`, 'E1', '-er (E1) biến tố: so sánh hơn.'],
+    [`The jabb${U('er')} of voices came through the open door.`, 'E3', '-er (E3): jabber (tiếng nói lắp bắp).'],
+    [`It was located by a sweetly babbl${U('ing')} brook.`, 'I1', 'Theo đáp án của thầy: I1.'],
+    [`It was interest${U('ing')} to watch the fight.`, 'I3', '-ing (I3) phái sinh: tạo tính từ.'],
+    [`I hate meet${U('ing')}s.`, 'I2', '-ing (I2) phái sinh: tạo danh từ (cuộc họp).']
+  ].forEach(([s, k, ex], i) => add(12, `QT4.${i + 1}`, T(s, [k], k, ex, SUFF, 'Chọn: L1 L2 L3 / E1 E2 E3 / I1 I2 I3')));
+
+  window.EXAM_SETS.push({
+    id: 'quick-mix',
+    title: 'Luyện nhanh (tổng hợp)',
+    parts: {
+      1: { short: 'A', title: 'A. WORD FORMATION: CLIPPING, BLENDING, ACRONYM… (40 câu)', desc: 'Chọn quá trình tạo từ đúng.' },
+      2: { short: 'B', title: 'B. ĐẶC ĐIỂM CỦA TỪ: ĐIỀN VÀO CHỖ TRỐNG (15 câu)', desc: 'Chọn từ trong khung để điền vào chỗ trống.' },
+      3: { short: 'C', title: 'C. COMPOUND (C) HAY GRAMMATICAL STRUCTURE (GS)? (15 câu)', desc: 'Không để ý đến gạch nối hay khoảng trắng.' },
+      4: { short: 'D', title: 'D. PHÂN LOẠI: S / C-FB / C-BB / CpW / GS (15 câu)', desc: 'C-BB: từ phức có hai thành tố trực tiếp đều là hình vị phụ thuộc; C-FB: có một thành tố là hình vị tự do.' },
+      5: { short: 'E', title: 'E. VIẾT HÌNH VỊ PHỤ THUỘC (10 câu)', desc: 'Ví dụ: darken → -en.' },
+      6: { short: 'F', title: 'F. VIẾT GỐC TỪ (ROOT) (10 câu)', desc: 'Ví dụ: darken → dark.' },
+      7: { short: 'G', title: 'G. VIẾT GỐC TỪ VÀ GHI F HOẶC B (10 câu)', desc: 'Gốc tự do (F) không cần gạch nối; gốc phụ thuộc (B) cần gạch nối. Ví dụ: darken → dark (F); receive → -ceive (B).' },
+      8: { short: 'H', title: 'H. NGHĨA CỦA GỐC PHỤ THUỘC ĐƯỢC GẠCH CHÂN (10 câu)', desc: 'Ví dụ: audience audible audition auditory → hear.' },
+      9: { short: 'QT1', title: 'QUICK TEST 3 – 1: ĐIỀN TỪ (9 ô trống)', desc: 'Điền từ trong khung vào từng ô trống.' },
+      10: { short: 'QT2', title: 'QUICK TEST 3 – 2: DS HAY IS? (15 câu)', desc: 'Gán nhãn hậu tố gạch chân: DS (derivational suffix) hoặc IS (inflectional suffix). Ví dụ: retry → DS.' },
+      11: { short: 'QT3', title: 'QUICK TEST 3 – 3: F / B / I / D (10 câu)', desc: 'Gán nhãn hình vị gạch chân: F (free), B (bound), I (inflectional), D (derivational).' },
+      12: { short: 'QT4', title: 'QUICK TEST 3 – 4: -LY1/2/3, -ER1/2/3, -ING1/2/3 (10 câu)', desc: '-ly1, -er1, -ing1: biến tố. -ly2, -ly3, -er2, -er3, -ing2, -ing3: phái sinh.' }
+    },
+    questions: Q
+  });
+})();
