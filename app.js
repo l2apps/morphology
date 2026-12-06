@@ -84,6 +84,7 @@ function normalizeText(str) {
     .toUpperCase()
     .replace(/[.,;!]+$/, '')     // bỏ dấu câu cuối ("life." → "LIFE")
     .replace(/^TO\s+/, '')       // bỏ "to" đầu ("to carry" → "CARRY")
+    .replace(/\s*[;,]\s*/g, ';')  // "in-, -ous" và "in- ; -ous" coi như nhau
     .replace(/\s*-\s*/g, '-')
     .replace(/\s+/g, ' ');
 }
